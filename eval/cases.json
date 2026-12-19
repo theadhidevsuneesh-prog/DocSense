@@ -1,0 +1,17 @@
+[
+  {"question": "How many days of annual leave do I get?", "source": "leave.md", "expect": "24 days"},
+  {"question": "Can unused leave carry over to next year?", "source": "leave.md", "expect": "8 unused days"},
+  {"question": "When do I need a doctor's note?", "source": "leave.md", "expect": "three consecutive days"},
+  {"question": "How long is parental leave for primary caregivers?", "source": "leave.md", "expect": "26 weeks"},
+  {"question": "What is the deadline for submitting expense claims?", "source": "expenses.md", "expect": "30 days"},
+  {"question": "What is the hotel limit per night?", "source": "expenses.md", "expect": "6000 rupees"},
+  {"question": "What is the home office budget?", "source": "expenses.md", "expect": "15000 rupees"},
+  {"question": "How long must passwords be?", "source": "security.md", "expect": "14 characters"},
+  {"question": "My laptop was stolen, what should I do?", "source": "security.md", "expect": "within one hour"},
+  {"question": "How many approvals does a pull request need?", "source": "engineering.md", "expect": "one approving review"},
+  {"question": "Can we deploy on Friday?", "source": "engineering.md", "expect": "engineering lead"},
+  {"question": "How fast should the on-call engineer acknowledge an alert?", "source": "engineering.md", "expect": "15 minutes"},
+  {"question": "Does the company offer dental insurance?", "source": null},
+  {"question": "Where is the cafeteria menu?", "source": null},
+  {"question": "What is the stock option vesting schedule?", "source": null}
+]

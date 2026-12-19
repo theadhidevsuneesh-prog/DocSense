@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocSense</title>
+<style>
+  body { margin:0 auto; max-width:760px; padding:32px 16px; font:15px system-ui,sans-serif; background:#f6f8fa; color:#1f2328; }
+  form { display:flex; gap:8px; } input { flex:1; padding:10px 12px; border:1px solid #d0d7de; border-radius:8px; font:inherit; }
+  button { border:0; border-radius:8px; padding:10px 18px; background:#1f6feb; color:#fff; font:inherit; cursor:pointer; }
+  .card { background:#fff; border:1px solid #d0d7de; border-radius:10px; padding:14px 18px; margin-top:14px; }
+  .card small { color:#57606a; display:block; margin-bottom:4px; }
+</style>
+</head>
+<body>
+<h1>DocSense</h1>
+<form id="form"><input id="q" placeholder="Ask about your documents" required><button>Ask</button></form>
+<div id="out"></div>
+<script>
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text ?? '', className: cls ?? '' });
+const input = document.getElementById('q'), out = document.getElementById('out');
+async function ask() {
+  const res = await (await fetch('/api/ask?q=' + encodeURIComponent(input.value))).json();
+  out.replaceChildren(el('div', res.answer ?? res.error, 'card'), ...(res.sources ?? []).map(s => {
+    const card = el('div', '', 'card');
+    card.append(el('small', `${s.cite} · ${s.heading}`), el('span', s.text));
+    return card;
+  }));
+}
+document.getElementById('form').onsubmit = e => { e.preventDefault(); ask(); };
+const preset = new URLSearchParams(location.search).get('q');
+if (preset) { input.value = preset; ask(); }
+</script>
+</body>
+</html>
